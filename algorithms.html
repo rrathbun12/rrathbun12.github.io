@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Rhys Rathbun’s computer science capstone portfolio: Event Hub, Sprint Finish, and the design decisions behind their enhancements."
+    />
+    <title>Algorithms &amp; Data Structures | Rhys Rathbun</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html">RR</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#assessment">Self-assessment</a><a href="index.html#work">Projects</a
+        ><a href="review.html">Code review</a><a href="index.html#downloads">Downloads</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <p class="eyebrow">Algorithms &amp; Data Structures</p>
+        <h1>Cleaning up the code behind Sprint Finish</h1>
+        <a href="index.html#work">← All enhancements</a>
+      </div>
+      <article>
+        <img
+          class="wide-image"
+          src="sprint-finish.jpg"
+          alt="Sprint Finish OpenGL scene with bicycles, race barriers, and finish-line signage"
+        />
+        <p>
+          I changed how the scene finds textures and materials and reused circular points for spokes
+          and handlebars. After rebuilding, I checked that the scene still looked right. I did not
+          run formal performance benchmarks.
+        </p>
+        <div class="actions">
+          <a class="button" href="https://github.com/rrathbun12/SNHU-CS330-Portfolio/tree/main"
+            >Original source on GitHub</a
+          ><a class="button secondary" href="sprint-finish-enhanced.zip">Enhanced source ZIP</a>
+        </div>
+        <p>
+          <a
+            href="https://github.com/rrathbun12/SNHU-CS330-Portfolio/tree/cs499-algorithms-enhancement"
+            >View the algorithms branch ↗</a
+          >
+        </p>
+        <div class="note">
+          <p>
+            <strong>Build context:</strong> The Visual Studio project depends on the supplied CS 330
+            framework, including ShapeMeshes, ShaderManager, OpenGL libraries, and the expected
+            course-folder layout. Preserve the framework attribution. Riders are a future visual
+            addition, not part of the completed algorithm enhancement.
+          </p>
+        </div>
+        <section>
+          <p class="eyebrow">Enhancement narrative</p>
+          <div class="prose">
+            <p>CS 499 Milestone Three: Algorithms and Data Structures Enhancement</p>
+            <p>
+              I spent a fair amount of time improving my CS 330 project without making much of
+              anything look different. That was actually what I was trying to accomplish. Sprint
+              Finish is a Tour de France scene I developed in 2026 using C++ and OpenGL, with a
+              racecourse, barriers, spectators, and three bicycles assembled from reusable geometric
+              parts. Most of the original work involved getting the objects positioned, textured,
+              and rendered correctly. For CS 499, I went back to the code behind the scene to see
+              where I could reduce repeated work and make it easier to maintain.
+            </p>
+            <p>
+              Textures and materials were a good place to start. The original scene manager searched
+              through its stored resources one at a time until it found a matching name. That worked
+              for a small collection, but each search could take longer as the collection grew. I
+              replaced those searches with std::unordered_map, changing average lookup complexity
+              from O(n) to O(1). I also found that I was keeping both a material vector and a hash
+              table with the same information. Since I accessed materials by name, I kept the hash
+              table and removed the duplicate collection. During that cleanup, I corrected the
+              handling of missing materials and initialized the texture counter.
+            </p>
+            <p>
+              The wheels and handlebars had another piece of repeated work. Each wheel uses 28
+              spokes positioned around a circle, while the curved handlebars connect short cylinders
+              along an arc. Both were repeatedly using sine and cosine to calculate circular points.
+              I moved that math into a shared geometry function and added a cache. The wheel and
+              handlebar renderers can now reuse saved points when they need the same configuration,
+              while keeping their own drawing logic.
+            </p>
+            <p>
+              To make that work across different objects, I generated the points on a unit circle.
+              Each renderer applies its own radius and position afterward. The cache uses std::map
+              with a key containing the starting angle, ending angle, and segment count. Generating
+              n points takes O(n) time and space, while finding an existing configuration takes
+              O(log k), where k is the number of cached configurations. Keeping those points uses
+              extra memory and still requires a lookup, but it avoids calculating the same geometry
+              again. I did not complete formal performance benchmarks, so I cannot say how much this
+              changes the frame rate. The OpenGL drawing operations themselves have not changed.
+            </p>
+            <p>
+              I would still like to add riders, but that is a separate visual improvement. My
+              earlier attempts did not render the way I wanted, so I focused on the bicycles and
+              environment. The shared circular geometry could help with pedal movement or other
+              curved parts later. Positioning a rider’s hands, feet, knees, and elbows would need
+              more work, possibly using inverse kinematics. The completed lookup and geometry
+              changes do not depend on adding riders.
+            </p>
+            <p>
+              The refactor did cause some problems along the way. I initially left the old material
+              vector declaration in the header after adding the hash table, which produced several
+              compilation errors. Once I found that leftover declaration, the problem was much
+              easier to understand. The geometry changes took more planning because I had to decide
+              which calculations could be shared and which transformations belonged to each object.
+              Keeping the unit-circle points separate from size and position made that division
+              clearer.
+            </p>
+            <p>
+              After rebuilding and running the project, the scene looked essentially the same. That
+              gave me a visual check that the changes had preserved the rendering, although it was
+              not a performance test. I had changed the resource lookups, removed duplicate material
+              storage, and reused geometry calculations without changing the intended appearance of
+              the bicycles. It was useful practice improving an existing application while keeping
+              its behavior intact.
+            </p>
+            <p>
+              This work most directly supports the algorithms and data structures outcome. I
+              compared sequential searches with hash-based lookups and weighed the memory cost of
+              caching against repeated calculations. Sharing the geometry code and simplifying
+              material storage also support software engineering. Fixing missing-material handling
+              and the uninitialized counter improved reliability, but those changes alone are not a
+              broader security review. The narrative and code review explain the reasoning behind
+              the work. My workplace experience provides more direct evidence of collaboration than
+              this individual enhancement does.
+            </p>
+            <p>
+              Returning to Sprint Finish gave me a different kind of challenge from building it the
+              first time. Originally, I was trying to make the graphics components work together.
+              This time, I had to question some of my earlier choices and change them without
+              disrupting the scene. The result is easier for me to follow and avoids some repeated
+              calculations, even though the visible scene is largely unchanged.
+            </p>
+            <h3>AI Tool Acknowledgment</h3>
+            <p>
+              I used ChatGPT to help troubleshoot compilation issues and refine this reflection.
+            </p>
+          </div>
+          <a class="button secondary" href="algorithms-narrative.docx">Download narrative · Word</a>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p>Rhys Rathbun · SNHU · CS 499 · December 2026</p>
+      <p>
+        I used ChatGPT to help refine the writing and to assist with some of the HTML
+        formatting for this site.
+      </p>
+      <a href="https://github.com/rrathbun12">GitHub profile ↗</a>
+    </footer>
+  </body>
+</html>

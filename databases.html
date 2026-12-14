@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Rhys Rathbun’s computer science capstone portfolio: Event Hub, Sprint Finish, and the design decisions behind their enhancements."
+    />
+    <title>Databases | Rhys Rathbun</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html">RR</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#assessment">Self-assessment</a><a href="index.html#work">Projects</a
+        ><a href="review.html">Code review</a><a href="index.html#downloads">Downloads</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <p class="eyebrow">Databases</p>
+        <h1>Connecting Event Hub to a backend</h1>
+        <a href="index.html#work">← All enhancements</a>
+      </div>
+      <article>
+        <p>
+          Event Hub now saves data through a Spring Boot API and PostgreSQL. Each account has its
+          own events, and notes and reminders can be updated separately.
+        </p>
+        <div class="actions">
+          <a class="button" href="eventhub-databases.zip">Enhanced app and backend ZIP</a
+          ><a class="button secondary" href="README.txt">Setup and testing guide</a>
+        </div>
+        <p>
+          <a href="eventhub-original.zip">Original CS 360 source</a> ·
+          <a href="eventhub-software.zip">Earlier Milestone Two version</a> ·
+          <a
+            href="https://github.com/rrathbun12/SNHU-CS360-Portfolio/tree/cs499-milestone-4-databases"
+            >Milestone Four branch (repository access required) ↗</a
+          >
+        </p>
+        <div class="gallery">
+          <figure>
+            <img
+              src="event-details.jpg"
+              alt="Updated DB test event with new time and Philadelphia location"
+            />
+            <figcaption>Event details were edited and reopened.</figcaption>
+          </figure>
+          <figure>
+            <img src="event-notes.jpg" alt="Saved note remains under the updated event name" />
+            <figcaption>The note remained after the event details changed.</figcaption>
+          </figure>
+          <figure>
+            <img src="reminder-disabled.jpg" alt="5k event details showing Reminder Disabled" />
+            <figcaption>
+              The disabled reminder preference was read back in the event details.
+            </figcaption>
+          </figure>
+        </div>
+        <p style="margin-top: 28px">
+          <a href="CS499_EventHub_Testing_Screenshots_RhysRathbun.pdf"
+            >View the full Android and Postman test walkthrough →</a
+          >
+        </p>
+        <div class="note">
+          <p>
+            The screenshots show the changes I tested in the app. SMS delivery is not connected, and
+            the monthly calendar is still planned. Notes belong to events.
+          </p>
+        </div>
+        <section>
+          <p class="eyebrow">Enhancement narrative</p>
+          <div class="prose">
+            <p>
+              For Milestone Four, I went back to Event Hub, the Android Java app I created in CS
+              360. It lets users create and edit events, save notes, and manage reminder
+              preferences. The original version kept its data locally in SQLite. For this
+              enhancement, completed on December 6, 2026, I connected it to a Spring Boot backend
+              and PostgreSQL so accounts and events could be managed through a shared service.
+            </p>
+            <p>
+              Event Hub already had working features that depended on saved data, which made it a
+              useful project for this change. I wanted to improve how it stored information and kept
+              each user’s events separate. I chose JdbcTemplate with explicit SQL so I could follow
+              the queries and ownership checks directly.
+            </p>
+            <p>
+              The database has separate account and event tables, and each event is linked to its
+              owner. Flyway creates the tables from a saved migration to make setup repeatable on
+              another computer. Passwords are stored as BCrypt hashes. Before returning or changing
+              an event, the backend checks the signed-in account, and the SQL queries use parameters
+              for user input.
+            </p>
+            <p>
+              Connecting the app took more than replacing the database calls. I added a shared API
+              client for requests, session cookies, and CSRF tokens. The screens wait for the
+              server’s response before reporting that a change succeeded. Notes and reminders also
+              have separate update requests, which keeps a general event edit from overwriting its
+              notes.
+            </p>
+            <p>
+              One problem showed up after I deleted a test event. My Events was empty, but
+              Notification Settings still showed several older entries. That screen was still
+              reading from SQLite. Replacing those local calls brought it into line with the other
+              screens. It was a reminder to check the whole workflow instead of assuming the app was
+              connected because a few screens worked.
+            </p>
+            <p>
+              I tested the backend in Postman first. The checks covered registration, login, invalid
+              input, event changes, notes, reminders, and deletion. I also signed in with a second
+              account and tried to access the first account’s event. Those requests returned 404,
+              and the owner’s event remained unchanged. Restarting the backend and checking the
+              saved data helped confirm that it lasted beyond the current session.
+            </p>
+            <p>
+              The emulator screenshots show the same features from the app’s side. I saved “Don’t
+              forget to sleep,” changed the event’s name, time, and location, and reopened the
+              notes. The text was still there under the updated event name. Another sequence shows
+              the 5k reminder changing from Enabled to Disabled after I saved the preference in
+              Notification Settings. These checks show the tested values being saved and read back.
+              SMS delivery is not connected.
+            </p>
+            <p>
+              This enhancement gave me practice with table design, SQL, and the connection between
+              an Android app and a backend. The ownership checks, password hashing, and input
+              validation also gave me a practical way to work on the security outcome. I wrote setup
+              and testing instructions so another person could run the project and check the same
+              behavior.
+            </p>
+            <p>
+              The completed work covers accounts, events, event notes, and reminder preferences. A
+              monthly calendar is still planned; separate daily notes are no longer part of the
+              plan. The Android app also needs a logout button, although backend logout was tested
+              in Postman. The tests were manual, so automated tests and more checks for connection
+              failures and screen rotation would be useful next steps.
+            </p>
+            <p>
+              The biggest lesson was to follow a change all the way through the app. Saving
+              successfully was one check. Reopening the screen and trying the same event from
+              another account told me more. Working through those cases helped me understand how
+              database rules affect the features a person actually uses.
+            </p>
+            <h3>AI Tool Acknowledgment</h3>
+            <p>
+              I used ChatGPT to help troubleshoot compilation issues and plan database tests before
+              connecting the app. It also helped me prepare the README and testing walkthrough
+              included with this project.
+            </p>
+          </div>
+          <a class="button secondary" href="databases-narrative.docx">Download narrative · Word</a>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p>Rhys Rathbun · SNHU · CS 499 · December 2026</p>
+      <p>
+        I used ChatGPT to help refine the writing and to assist with some of the HTML
+        formatting for this site.
+      </p>
+      <a href="https://github.com/rrathbun12">GitHub profile ↗</a>
+    </footer>
+  </body>
+</html>

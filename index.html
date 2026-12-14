@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Rhys Rathbun’s computer science capstone portfolio: Event Hub, Sprint Finish, and the design decisions behind their enhancements."
+    />
+    <title>Computer Science ePortfolio | Rhys Rathbun</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html">RR</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#assessment">Self-assessment</a><a href="index.html#work">Projects</a
+        ><a href="review.html">Code review</a><a href="index.html#downloads">Downloads</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <p class="eyebrow">Rhys Rathbun / SNHU CS 499</p>
+        <h1>Rhys Rathbun<br />Computer Science Portfolio</h1>
+        <p class="lead">
+          My CS 499 capstone brings together Event Hub and Sprint Finish, with the code, testing,
+          and decisions behind their updates.
+        </p>
+        <div class="actions">
+          <a class="button" href="#assessment">Professional self-assessment</a
+          ><a class="button secondary" href="#work">Explore the enhancements ↓</a>
+        </div>
+      </div>
+      <section id="assessment">
+        <div class="columns">
+          <div>
+            <p class="eyebrow">Professional self-assessment</p>
+            <h2>What the work taught me</h2>
+            <p class="muted">
+              What changed when I returned to these projects, and how that connects to my work and
+              career plans.
+            </p>
+          </div>
+          <div class="prose">
+            <p>
+              Coming back to the Event Hub and Sprint Finish projects meant figuring out a lot of my
+              own code again and trying to remember why I made certain decisions. I had spent a lot
+              of time getting both projects working in their original courses, but there were still
+              decisions worth revisiting. Some parts could be simplified, others needed better
+              protection, and a few changes turned out to involve more of the application than I
+              expected. That made these projects useful choices for my capstone because I had to
+              work with what was already there and preserve the features that worked.
+            </p>
+            <p>
+              Revisiting those decisions felt familiar because of my work. I am a systems engineer,
+              but I also handle a lot of the testing side. I work with others to develop
+              requirements and figure out how to test them, then help revise them when
+              implementation or testing reveals a problem. That has taught me how much it helps to
+              explain what is not working and why a change is needed. With these projects, I had to
+              ask similar questions about my own decisions and check whether the changes actually
+              solved the problem.
+            </p>
+            <p>
+              Event Hub gave me plenty of practice with that. Moving notes into their own screen
+              seemed like a fairly small change at first. Then I had to check the older update
+              methods to make sure editing an event would not overwrite its notes. Moving the app
+              from SQLite to a Spring Boot backend and PostgreSQL involved an even wider set of
+              changes. At one point, Notification Settings still showed old events because it was
+              reading from the local database. Finding that problem reminded me to follow a change
+              through every screen that uses the data.
+            </p>
+            <p>
+              The backend also gave me a more practical understanding of security. I added password
+              hashing, parameterized queries, and checks that limit event access to the account that
+              owns it. Testing with two accounts helped me check whether those restrictions worked
+              in the cases I tried. I also reopened screens and restarted the backend to check that
+              saved information was still available. There is more testing I could add, especially
+              automated tests, but these checks gave me better evidence than a successful save
+              message alone.
+            </p>
+            <p>
+              Sprint Finish was a different kind of improvement. I spent a fair amount of time
+              changing the code and ended up with essentially the same scene, which was the result I
+              wanted. I replaced sequential resource searches with hash-based lookups and reused
+              circular geometry calculations instead of repeating them. Working through those
+              changes helped me understand the tradeoff between storing calculated results and doing
+              the calculations again. I rebuilt the project and checked the rendering, but I did not
+              run formal benchmarks, so I cannot put a number on any performance improvement.
+            </p>
+            <p>
+              Putting the portfolio together also pushed me to explain the work more clearly. The
+              recording walks through the original code, the narratives describe my decisions, and
+              the testing guide gives someone else a way to try Event Hub. Writing those
+              explanations helped me separate what I had demonstrated from what I still wanted to
+              add. The monthly calendar remains planned, and riders would be a nice addition to
+              Sprint Finish.
+            </p>
+            <p>
+              After graduation, I want to pursue a role in AI and machine learning. I still have
+              more to learn in that area, but this work has strengthened my foundation in
+              algorithms, data, testing, and software design. It has also made me more comfortable
+              revisiting a decision when the implementation shows that it needs to change. Those are
+              habits I want to keep developing as I move into more advanced work.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="work">
+        <p class="eyebrow">Selected work</p>
+        <h2>The projects and what I changed</h2>
+        <div class="cards">
+          <div class="card">
+            <span class="number">01 / SOFTWARE DESIGN</span>
+            <h3>Event Hub</h3>
+            <p>
+              I gave event notes their own screen and update method so editing an event would
+              preserve its notes.
+            </p>
+            <p>
+              <span class="tag">Java</span><span class="tag">Android</span
+              ><span class="tag">SQLite</span>
+            </p>
+            <a href="software.html">Read the design narrative →</a>
+          </div>
+          <div class="card">
+            <span class="number">02 / ALGORITHMS</span>
+            <h3>Sprint Finish</h3>
+            <p>
+              I replaced sequential resource searches and reused repeated geometry calculations in
+              my cycling scene.
+            </p>
+            <p>
+              <span class="tag">C++</span><span class="tag">OpenGL</span
+              ><span class="tag">Data structures</span>
+            </p>
+            <a href="algorithms.html">Read the algorithms narrative →</a>
+          </div>
+          <div class="card">
+            <span class="number">03 / DATABASES</span>
+            <h3>Event Hub API</h3>
+            <p>
+              I connected the Android app to Spring Boot and PostgreSQL, with accounts and ownership
+              checks for saved events.
+            </p>
+            <p><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span></p>
+            <a href="databases.html">Read the database narrative →</a>
+          </div>
+        </div>
+      </section>
+      <section>
+        <p class="eyebrow">Course outcomes</p>
+        <h2>Where the course outcomes show up</h2>
+        <div class="prose">
+          <p>
+            The projects gave me practice with algorithms, software design, databases, and security.
+            The recording and written explanations show how I communicate that work. My systems
+            engineering and testing experience adds an example of working with others to develop and
+            verify requirements.
+          </p>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Outcome</th>
+              <th>Evidence in this portfolio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Collaboration and diverse audiences</td>
+              <td>
+                Developing and reviewing requirements with others in my systems engineering role,
+                along with explaining how those requirements will be tested.
+              </td>
+            </tr>
+            <tr>
+              <td>Professional communication</td>
+              <td>Code review, enhancement narratives, and a step-by-step testing guide.</td>
+            </tr>
+            <tr>
+              <td>Algorithmic principles and tradeoffs</td>
+              <td>
+                Sprint Finish resource lookups, geometry reuse, and memory / computation tradeoffs.
+              </td>
+            </tr>
+            <tr>
+              <td>Computing tools and techniques</td>
+              <td>
+                Android screens, C++ rendering, Spring Boot API, SQL, and database migrations.
+              </td>
+            </tr>
+            <tr>
+              <td>Security mindset</td>
+              <td>
+                Password hashing, parameterized queries, CSRF handling, and event ownership checks.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="downloads">
+        <p class="eyebrow">For the reviewer</p>
+        <h2>Documents and testing</h2>
+        <div class="links">
+          <a href="professional-self-assessment.docx">Professional self-assessment · Word</a
+          ><a href="review.html">Code review and enhancement plan</a
+          ><a href="software-narrative.docx">Software design narrative · Word</a
+          ><a href="algorithms-narrative.docx">Algorithms narrative · Word</a
+          ><a href="databases-narrative.docx">Database narrative · Word</a
+          ><a href="CS499_EventHub_Testing_Screenshots_RhysRathbun.pdf"
+            >Android and Postman testing evidence · PDF</a
+          ><a href="README.txt">Event Hub setup and testing guide · Text</a>
+        </div>
+        <div class="note">
+          <p>
+            <strong>Current scope:</strong> Event management, event notes, and reminder preferences
+            are implemented. Automatic SMS delivery is not connected. The optional additions—a
+            monthly calendar for Event Hub and riders for Sprint Finish—remain planned for future
+            work.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Rhys Rathbun · SNHU · CS 499 · December 2026</p>
+      <p>
+        I used ChatGPT to help refine the writing and to assist with some of the HTML
+        formatting for this site.
+      </p>
+      <a href="https://github.com/rrathbun12">GitHub profile ↗</a>
+    </footer>
+  </body>
+</html>

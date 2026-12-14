@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Rhys Rathbun’s computer science capstone portfolio: Event Hub, Sprint Finish, and the design decisions behind their enhancements."
+    />
+    <title>Software Design &amp; Engineering | Rhys Rathbun</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html">RR</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#assessment">Self-assessment</a><a href="index.html#work">Projects</a
+        ><a href="review.html">Code review</a><a href="index.html#downloads">Downloads</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <p class="eyebrow">Software Design &amp; Engineering</p>
+        <h1>Giving event notes their own screen</h1>
+        <a href="index.html#work">← All enhancements</a>
+      </div>
+      <article>
+        <p>
+          I moved notes into their own screen and gave them a separate database update. Changing the
+          other event details leaves those notes alone.
+        </p>
+        <div class="actions">
+          <a class="button" href="eventhub-original.zip">Original CS 360 source ZIP</a
+          ><a class="button secondary" href="eventhub-software.zip">Milestone Two source ZIP</a>
+        </div>
+        <p>
+          <a
+            href="https://github.com/rrathbun12/SNHU-CS360-Portfolio/tree/cs499-milestone-2-software-design"
+            >Milestone Two branch (repository access required) ↗</a
+          >
+        </p>
+        <div class="note">
+          <p>
+            This describes the project at Milestone Two. I added the backend and account-security
+            changes later, as part of the database enhancement.
+          </p>
+        </div>
+        <section>
+          <p class="eyebrow">Enhancement narrative</p>
+          <div class="prose">
+            <p>
+              I created Event Hub as my final project for CS 360. It is an Android app that stores
+              events in SQLite and lets users create, view, edit, and delete them. I chose it for my
+              portfolio because it gave me a working application to improve, with existing features
+              I needed to preserve.
+            </p>
+            <p>
+              For this enhancement, I followed the notes feature from the screen to the database.
+              Notes originally went through the general event form. I moved them into a separate
+              EventNotesFragment, which receives the selected event’s ID from the detail screen and
+              uses it to load the saved notes.
+            </p>
+            <p>
+              Saving now calls updateEventNotes(), which changes only the notes column for that
+              event ID. I also removed the notes parameter and column update from updateEvent().
+              That way, changing an event’s name, date, or location leaves its notes alone. New
+              events start with empty notes that can be added through the dedicated screen.
+            </p>
+            <p>
+              The layout gives the notes field the space above Save Notes and Cancel. Before
+              allowing edits, the fragment checks that the event still exists. If a save fails, the
+              entered text stays on screen so the user does not lose it.
+            </p>
+            <p>
+              Connecting the Java code, XML layout, navigation, and database took more than moving a
+              text field. I also had to decide whether the feature needed a new data structure. The
+              existing notes column already did what I needed, so I kept it and changed how the app
+              accessed it.
+            </p>
+            <p>
+              My Module One plan included a backend, authentication, and event ownership. This
+              milestone focused on a smaller design change: giving notes their own screen and update
+              method. The backend and account-security work had not been completed at this stage.
+              Those later changes are covered in the database enhancement.
+            </p>
+            <p>
+              The main lesson was to check every place that reads or writes a field. Removing the
+              old XML input did not remove the Java references or stop the general update method
+              from overwriting notes. I checked the new layout in the emulator. At the time of this
+              milestone, persistence, Cancel, empty notes, and preserving notes during other edits
+              still needed further verification.
+            </p>
+            <h3>AI Acknowledgment</h3>
+            <p>
+              I used ChatGPT to help review the notes enhancement and find older code in the general
+              event form that could still overwrite notes. It also helped me separate notes updates
+              from other event changes.
+            </p>
+          </div>
+          <a class="button secondary" href="software-narrative.docx">Download narrative · Word</a>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p>Rhys Rathbun · SNHU · CS 499 · December 2026</p>
+      <p>
+        I used ChatGPT to help refine the writing and to assist with some of the HTML
+        formatting for this site.
+      </p>
+      <a href="https://github.com/rrathbun12">GitHub profile ↗</a>
+    </footer>
+  </body>
+</html>
